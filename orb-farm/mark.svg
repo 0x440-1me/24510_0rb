@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>RIBBON - Green Bowline</title>
+  <desc>An offset bow with two clean-cut tails.</desc>
+  <path fill="#268450" d="M 27 33 L 36 37 L 25 57 L 21 51 L 13 51 Z"/>
+  <path fill="#44AB69" d="M 35 32 L 48 35 L 55 53 L 47 51 L 42 57 Z"/>
+  <path fill="#206B43" d="M 35 32 L 48 35 L 50 43 L 40 44 Z"/>
+  <path fill="#399B60" d="M 33 24 C 25 17 18 10 13 11 C 7 12 5 19 5 26 C 5 35 8 40 15 40 C 21 40 28 36 34 32 Z"/>
+  <path fill="#15583B" d="M 33 25 C 24 23 20 19 16 20 C 13 21 13 27 16 29 C 20 32 26 29 34 28 Z"/>
+  <path fill="#53BB7C" d="M 32 23 C 40 15 48 8 53 9 C 59 10 60 19 59 26 C 58 34 56 39 50 39 C 45 39 38 35 32 31 Z"/>
+  <path fill="#207A4E" d="M 34 25 C 41 21 45 16 49 18 C 51 19 52 24 49 27 C 46 30 41 28 33 28 Z"/>
+  <path fill="#B8EBC3" d="M 27 23 L 38 21 L 41 27 L 37 35 L 29 35 L 25 29 Z"/>
+  <path fill="#4FAE6B" d="M 29 31 L 37 31 L 41 27 L 37 35 L 29 35 Z"/>
+</svg>

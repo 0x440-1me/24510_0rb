@@ -1,0 +1,3 @@
+# Store the Rust app files exactly as committed (no EOL conversion),
+# so assets/dc_cmd_script.js stays byte-identical to the upstream payload.
+* -text

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Discord (mock)</title></head>
+<body>
+<div id="app">mock discord renderer</div>
+<script>
+/*
+ * Mock Discord renderer for ORB FARM's integration test.
+ * It stands in for the webpack chunk registry and the /quests/@me REST client
+ * that the upstream payload talks to. Nothing here contacts the network.
+ */
+(() => {
+  const now = Date.now();
+  const at = (plusMs) => new Date(now + plusMs).toISOString();
+  const quests = [
+    {
+      id: "q-avail",
+      config: {
+        expires_at: at(86_400_000 * 3),
+        messages: { quest_name: "Watch a video (mock)" },
+        application: { id: "1001", name: "Mock App One" },
+        task_config_v2: { tasks: { WATCH_VIDEO: { target: 21 } } },
+        reward_config: { reward_type: "ORB", reward_amount: 5 },
+      },
+      user_status: {},
+    },
+    {
+      id: "q-active",
+      config: {
+        expires_at: at(86_400_000 * 3),
+        messages: { quest_name: "Play a desktop game (mock)" },
+        application: { id: "1002", name: "Mock Game Two" },
+        task_config_v2: { tasks: { PLAY_ON_DESKTOP: { target: 900 } } },
+        reward_config: { reward_type: "ORB", reward_amount: 15 },
+      },
+      user_status: { enrolled_at: at(-600_000), progress: { PLAY_ON_DESKTOP: { value: 120 } } },
+    },
+    {
+      id: "q-done",
+      config: {
+        expires_at: at(86_400_000 * 2),
+        messages: { quest_name: "Finished stream (mock)" },
+        application: { id: "1003", name: "Mock Stream Three" },
+        task_config_v2: { tasks: { STREAM_ON_DESKTOP: { target: 60 } } },
+        reward_config: { reward_type: "ORB", reward_amount: 10 },
+      },
+      user_status: { enrolled_at: at(-7_200_000), completed_at: at(-3_600_000), claimed_at: at(-3_500_000) },
+    },
+    {
+      id: "q-xbox",
+      config: {
+        expires_at: at(86_400_000 * 4),
+        messages: { quest_name: "Play on Xbox (mock)" },
+        application: { id: "1004", name: "Mock Console Four" },
+        task_config_v2: { tasks: { PLAY_ON_XBOX: { target: 60 } } },
+        reward_config: { reward_type: "ORB", reward_amount: 20 },
+      },
+      user_status: { enrolled_at: at(-100_000) },
+    },
+  ];
+
+  const byId = new Map(quests.map((q) => [q.id, q]));
+  const posts = [];
+
+  const api = {
+    async get({ url }) {
+      if (url === "/quests/@me") {
+        return { status: 200, body: { quests: JSON.parse(JSON.stringify(quests)) } };
+      }
+      return { status: 404, body: { message: "not found" } };
+    },
+    async post({ url, body }) {
+      posts.push({ url, body });
+      window.__mockPosts = posts;
+      const m = /^\/quests\/([^/]+)\/(enroll|video-progress|heartbeat)$/.exec(url);
+      if (!m) return { status: 404, body: {} };
+      const q = byId.get(m[1]);
+      if (!q) return { status: 404, body: {} };
+      if (m[2] === "enroll") {
+        q.user_status.enrolled_at = new Date().toISOString();
+        return { status: 200, body: {} };
+      }
+      if (m[2] === "video-progress") {
+        const ts = body.timestamp;
+        const target = 21;
+        q.user_status.progress = { WATCH_VIDEO: { value: ts } };
+        if (ts >= target) {
+          q.user_status.completed_at = new Date().toISOString();
+          return { status: 200, body: { completed_at: q.user_status.completed_at } };
+        }
+        return { status: 200, body: { completed_at: null } };
+      }
+      if (m[2] === "heartbeat") {
+        return { status: 200, body: { progress: q.user_status.progress ?? {} } };
+      }
+      return { status: 404, body: {} };
+    },
+    put() {},
+    patch() {},
+    del() {},
+  };
+
+  const requireFn = () => ({ exports: {} });
+  requireFn.c = { 1: { exports: { Bo: api } } };
+
+  window.webpackChunkdiscord_app = [];
+  window.webpackChunkdiscord_app.push = (arr) => {
+    arr[2](requireFn);
+    return requireFn;
+  };
+  window.webpackChunkdiscord_app.pop = () => {};
+})();
+</script>
+</body>
+</html>

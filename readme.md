@@ -96,3 +96,14 @@ This repo is a study in Discord client internals and quest flow mechanics. It's 
 ---
 
 This is a research artifact. Keep it in the lab.
+
+## windows desktop app - orb farm v2.0.0
+
+A native Rust desktop app (`orb-farm/`, MIT) that runs this payload inside your own Discord client
+over the local DevTools port and shows quest progress and orbs in one window. It embeds
+`dc_cmd_script.js` verbatim and never reads, copies or stores your Discord token.
+
+- source: [`orb-farm/`](orb-farm) - `cargo build --release`, `cargo test`
+- download: Releases -> `v2.0.0 Windows x64` (`24510_0rb-v2.0.0-windows-x64.zip`, verify with `SHA256SUMS.txt`)
+- requires Windows x64 and the Discord Electron client started with `--remote-debugging-port=9222`
+  (the app's Setup page offers a guided relaunch).
